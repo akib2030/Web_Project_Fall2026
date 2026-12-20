@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Requests | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages/vet.css">
+  <script src="../../js/shared/helpers.js" defer></script>
+  <script src="../../js/shared/validation.js" defer></script>
+  <script src="../../js/shared/navigation.js" defer></script>
+  <script src="../../js/data/mock-data.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/pages/vet.js" defer></script>
+</head>
+<body class="dashboard-body" data-role="vet" data-page="vet-appointments">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Dashboard shell (shared pattern): sidebar + topbar + content ===== -->
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand sidebar-brand" href="../../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Veterinarian menu">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="dashboard.html">Dashboard</a></li>
+          <li><a class="sidebar-link" href="availability.html">Manage Availability</a></li>
+          <li><a class="sidebar-link" href="appointments.html" aria-current="page">Appointment Requests</a></li>
+          <li><a class="sidebar-link sidebar-logout" href="../login.html" data-action="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Open dashboard menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <p class="topbar-title">Veterinarian area</p>
+        <div class="account-area">
+          <span class="account-name" data-current-user-name>Demo User</span>
+          <span class="badge badge-role" data-current-user-role>Veterinarian</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content" id="main-content">
+        <div class="page-header">
+          <h1 class="page-title">Appointment Requests</h1>
+          <p class="page-intro">Review requests and update their status.</p>
+        </div>
+        <!-- Account approval notice: JavaScript shows it when accountStatus is Pending or Rejected -->
+        <div class="alert alert-warning" role="status" data-account-status-banner hidden>
+          <p>Your account is not approved yet. Management features are disabled until an administrator approves it.</p>
+        </div>
+        <section class="dashboard-section">
+          <h2 class="section-title">Appointment requests</h2>
+        <div class="table-wrapper">
+          <table class="table" id="vet-appointments-table">
+            <caption class="sr-only">Appointment requests</caption>
+            <thead><tr><th scope="col">Adopter</th><th scope="col">Pet</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Reason</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+            <tr><td>Sample Adopter One</td><td>Buddy</td><td>2026-12-28</td><td>10:30 AM</td><td>Annual checkup</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-primary btn-small" type="button" data-action="approve-appointment">Approve</button> <button class="btn btn-danger btn-small" type="button" data-action="reject-appointment">Reject</button></td></tr>
+            <tr><td>Sample Adopter Two</td><td>Luna</td><td>2026-12-29</td><td>1:00 PM</td><td>Vaccination</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-primary btn-small" type="button" data-action="approve-appointment">Approve</button> <button class="btn btn-danger btn-small" type="button" data-action="reject-appointment">Reject</button></td></tr>
+            <tr><td>Sample Adopter Three</td><td>Max</td><td>2026-12-15</td><td>11:00 AM</td><td>Skin irritation check</td><td><span class="badge badge-approved">Approved</span></td><td><button class="btn btn-secondary btn-small" type="button" data-action="complete-appointment">Mark Completed</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="vet-appointments-empty" hidden>
+          <p>There are no appointment requests yet.</p>
+        </div>
+          <div class="alert" id="vet-appointments-message" role="status" hidden></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

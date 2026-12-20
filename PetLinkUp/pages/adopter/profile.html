@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages/adopter.css">
+  <script src="../../js/shared/helpers.js" defer></script>
+  <script src="../../js/shared/validation.js" defer></script>
+  <script src="../../js/shared/navigation.js" defer></script>
+  <script src="../../js/data/mock-data.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/pages/adopter.js" defer></script>
+</head>
+<body class="dashboard-body" data-role="adopter" data-page="adopter-profile">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Dashboard shell (shared pattern): sidebar + topbar + content ===== -->
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand sidebar-brand" href="../../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Adopter menu">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="dashboard.html">Dashboard</a></li>
+          <li><a class="sidebar-link" href="../pets.html">Browse Pets</a></li>
+          <li><a class="sidebar-link" href="applications.html">My Applications</a></li>
+          <li><a class="sidebar-link" href="../veterinarians.html">Veterinarians</a></li>
+          <li><a class="sidebar-link" href="appointments.html">My Appointments</a></li>
+          <li><a class="sidebar-link" href="profile.html" aria-current="page">My Profile</a></li>
+          <li><a class="sidebar-link sidebar-logout" href="../login.html" data-action="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Open dashboard menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <p class="topbar-title">Adopter area</p>
+        <div class="account-area">
+          <span class="account-name" data-current-user-name>Demo User</span>
+          <span class="badge badge-role" data-current-user-role>Adopter</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content" id="main-content">
+        <div class="page-header">
+          <h1 class="page-title">My Profile</h1>
+          <p class="page-intro">View and update your basic contact information.</p>
+        </div>
+        <section class="form-panel" aria-labelledby="profile-form-title">
+          <h2 class="subsection-title" id="profile-form-title">Your details</h2>
+          <form id="profile-form" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="profile-full-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+      <input class="form-control" type="text" id="profile-full-name" name="profile-full-name" required autocomplete="name" aria-describedby="profile-full-name-error">
+      <p class="field-error" id="profile-full-name-error" hidden></p>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="profile-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+      <input class="form-control" type="email" id="profile-email" name="profile-email" required autocomplete="email" aria-describedby="profile-email-error">
+      <p class="field-error" id="profile-email-error" hidden></p>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="profile-phone">Phone number <span class="required-mark" aria-hidden="true">*</span></label>
+      <input class="form-control" type="tel" id="profile-phone" name="profile-phone" required autocomplete="tel" aria-describedby="profile-phone-error">
+      <p class="field-error" id="profile-phone-error" hidden></p>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="profile-address">City / area</label>
+      <input class="form-control" type="text" id="profile-address" name="profile-address" aria-describedby="profile-address-error">
+      <p class="field-error" id="profile-address-error" hidden></p>
+    </div>
+            <div class="alert alert-success" id="profile-success" role="status" hidden>
+              <p>Profile saved in this demo.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

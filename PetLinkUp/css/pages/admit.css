@@ -1,0 +1,4 @@
+/* PetLinkUp — Admin Dashboard Styles */
+.dashboard-section + .dashboard-section {
+  padding-top: var(--space-2);
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages/admin.css">
+  <script src="../../js/shared/helpers.js" defer></script>
+  <script src="../../js/shared/validation.js" defer></script>
+  <script src="../../js/shared/navigation.js" defer></script>
+  <script src="../../js/data/mock-data.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/pages/admin.js" defer></script>
+</head>
+<body class="dashboard-body" data-role="admin" data-page="admin-dashboard">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Dashboard shell (shared pattern): sidebar + topbar + content ===== -->
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand sidebar-brand" href="../../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Administrator menu">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a class="sidebar-link" href="manage-users.html">Manage Users & Organizations</a></li>
+          <li><a class="sidebar-link" href="dashboard.html#pet-oversight">Pet Listings / Oversight</a></li>
+          <li><a class="sidebar-link" href="dashboard.html#activity-overview">Adoption & Appointment Overview</a></li>
+          <li><a class="sidebar-link" href="dashboard.html#reports-summary">Reports (summary)</a></li>
+          <li><a class="sidebar-link sidebar-logout" href="../login.html" data-action="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Open dashboard menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <p class="topbar-title">Administrator area</p>
+        <div class="account-area">
+          <span class="account-name" data-current-user-name>Demo User</span>
+          <span class="badge badge-role" data-current-user-role>Administrator</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content" id="main-content">
+        <div class="page-header">
+          <h1 class="page-title">Admin Dashboard</h1>
+          <p class="page-intro">A platform-wide overview of accounts, listings and activity.</p>
+        </div>
+        <section class="dashboard-section" aria-labelledby="summary-title">
+          <h2 class="section-title" id="summary-title">Platform Summary</h2>
+          <div class="stat-grid">
+          <article class="card stat-card">
+            <h3 class="stat-label">Total users</h3>
+            <p class="stat-value" id="stat-users">12</p>
+          </article>
+          <article class="card stat-card">
+            <h3 class="stat-label">Pending approvals</h3>
+            <p class="stat-value" id="stat-pending-approvals">2</p>
+          </article>
+          <article class="card stat-card">
+            <h3 class="stat-label">Pet listings</h3>
+            <p class="stat-value" id="stat-pet-listings">6</p>
+          </article>
+          <article class="card stat-card">
+            <h3 class="stat-label">Adoption applications</h3>
+            <p class="stat-value" id="stat-applications">5</p>
+          </article>
+          <article class="card stat-card">
+            <h3 class="stat-label">Appointments</h3>
+            <p class="stat-value" id="stat-appointments">4</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="pending-title">
+          <h2 class="section-title" id="pending-title">Pending approvals</h2>
+        <div class="table-wrapper">
+          <table class="table" id="pending-approvals-table">
+            <caption class="sr-only">Pending shelter and veterinarian accounts</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+            <tr><td>Safe Paws Shelter</td><td>Shelter</td><td><span class="badge badge-pending">Pending</span></td><td><a class="btn btn-secondary btn-small" href="manage-users.html">Review</a></td></tr>
+            <tr><td>Dr. Nusrat Jahan</td><td>Veterinarian</td><td><span class="badge badge-pending">Pending</span></td><td><a class="btn btn-secondary btn-small" href="manage-users.html">Review</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="pending-empty" hidden>
+          <p>No accounts are waiting for approval.</p>
+        </div>
+        </section>
+
+        <section class="dashboard-section" id="pet-oversight" aria-labelledby="pet-oversight-title">
+          <h2 class="section-title" id="pet-oversight-title">Pet Listings Oversight</h2>
+        <div class="table-wrapper">
+          <table class="table" id="pet-oversight-table">
+            <caption class="sr-only">Pet listings summary</caption>
+            <thead><tr><th scope="col">Availability status</th><th scope="col">Number of pets</th></tr></thead>
+            <tbody>
+            <tr><td>Available</td><td>5</td></tr>
+            <tr><td>Pending Adoption</td><td>1</td></tr>
+            <tr><td>Adopted</td><td>0</td></tr>
+            <tr><td>Unavailable</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="dashboard-section" id="activity-overview" aria-labelledby="activity-title">
+          <h2 class="section-title" id="activity-title">Adoption &amp; Appointment Overview</h2>
+        <div class="table-wrapper">
+          <table class="table" id="activity-overview-table">
+            <caption class="sr-only">Adoption applications and appointments by status</caption>
+            <thead><tr><th scope="col">Record</th><th scope="col">Pending</th><th scope="col">Approved</th><th scope="col">Rejected</th></tr></thead>
+            <tbody>
+            <tr><td>Adoption applications</td><td>2</td><td>2</td><td>1</td></tr>
+            <tr><td>Appointments</td><td>2</td><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section class="dashboard-section" id="reports-summary" aria-labelledby="reports-title">
+          <h2 class="section-title" id="reports-title">Reports (summary)</h2>
+          <p>A simple summary of platform activity. These numbers will be calculated from mock data by JavaScript.</p>
+          <ul class="activity-list" id="reports-list">
+            <li class="activity-item">Approved shelters: 1</li>
+            <li class="activity-item">Approved veterinarians: 2</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
