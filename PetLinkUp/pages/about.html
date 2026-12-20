@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/public.css">
+  <script src="../js/shared/helpers.js" defer></script>
+  <script src="../js/shared/validation.js" defer></script>
+  <script src="../js/shared/navigation.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body class="public-body" data-page="about">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Public header / navigation (shared pattern) ===== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="pets.html">Adopt a Pet</a></li>
+          <li><a class="nav-link" href="veterinarians.html">Veterinarians</a></li>
+          <li><a class="nav-link" href="about.html" aria-current="page">About Us</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="btn btn-primary nav-cta" href="login.html">Login / Sign Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-title">About Us</h1>
+        <p class="page-intro">Why PetLinkUp exists and who it helps.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        <h2 class="section-title">Our purpose</h2>
+        <p>PetLinkUp is a centralized web platform that connects potential pet adopters, animal shelters and veterinarians. It makes pet discovery and adoption more organized, and gives adopters an easy way to find veterinary services.</p>
+
+        <h2 class="section-title">The problem we address</h2>
+        <ul>
+          <li>Pet adoption information is scattered across different platforms and social media.</li>
+          <li>Finding available pets and their details can be inconvenient.</li>
+          <li>Adoption applications often lack a central tracking process.</li>
+          <li>Finding veterinary services requires separate effort.</li>
+        </ul>
+
+        <h2 class="section-title">Our goals</h2>
+        <ul>
+          <li>Centralize pet listings so visitors can discover available pets.</li>
+          <li>Provide an organized adoption application and tracking workflow.</li>
+          <li>Connect adopters with veterinarians and appointment requests.</li>
+          <li>Give shelters, veterinarians and administrators the right tools for their roles.</li>
+        </ul>
+
+        <h2 class="section-title">How we connect people</h2>
+        <p><strong>Adopters</strong> browse pets, apply and track their applications. <strong>Shelters</strong> list pets and review applications. <strong>Veterinarians</strong> share their profile and availability and respond to appointment requests. <strong>Administrators</strong> oversee the platform and approve shelter and veterinarian accounts.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Public footer (shared pattern) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../index.html" aria-label="PetLinkUp home">
+          <img class="brand-icon" src="../assets/images/logo/paw-icon.svg" alt="" width="36" height="36">
+        </a>
+        <p class="footer-text">PetLinkUp connects adopters, shelters and veterinarians in one organized place.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer quick links">
+        <h2 class="footer-heading">Quick Links</h2>
+        <ul class="footer-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="pets.html">Adopt a Pet</a></li>
+          <li><a href="veterinarians.html">Veterinarians</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li>Email: [project email placeholder]</li>
+          <li>Phone: [project phone placeholder]</li>
+          <li>Address: [project address placeholder]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; PetLinkUp &bull; Web Programming Project &bull; Team Coffee Crew</p>
+    </div>
+  </footer>
+</body>
+</html>
