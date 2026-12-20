@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veterinarians | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/public.css">
+  <script src="../js/shared/helpers.js" defer></script>
+  <script src="../js/shared/validation.js" defer></script>
+  <script src="../js/shared/navigation.js" defer></script>
+  <script src="../js/data/mock-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/pages/veterinarians.js" defer></script>
+</head>
+<body class="public-body" data-page="veterinarians">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Public header / navigation (shared pattern) ===== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="pets.html">Adopt a Pet</a></li>
+          <li><a class="nav-link" href="veterinarians.html" aria-current="page">Veterinarians</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="btn btn-primary nav-cta" href="login.html">Login / Sign Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="page-title">Veterinarians</h1>
+        <p class="page-intro">Browse approved veterinarians and request an appointment.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <form class="filter-form" id="vet-filter-form" role="search" aria-label="Filter veterinarians">
+          <div class="filter-grid">
+            <div class="form-group">
+              <label class="form-label" for="vet-search">Search by name or clinic</label>
+              <input class="form-control" type="search" id="vet-search" name="vet-search">
+            </div>
+    <div class="form-group">
+      <label class="form-label" for="vet-specialization">Specialization</label>
+      <select class="form-control" id="vet-specialization" name="vet-specialization" aria-describedby="vet-specialization-error"><option value="">All specializations</option><option value="Small Animal Medicine">Small Animal Medicine</option><option value="Veterinary Surgery">Veterinary Surgery</option><option value="Dermatology">Dermatology</option></select>
+      <p class="field-error" id="vet-specialization-error" hidden></p>
+    </div>
+          </div>
+          <div class="filter-actions">
+            <button class="btn btn-secondary" type="reset" id="clear-vet-filters">Clear Filters</button>
+          </div>
+        </form>
+
+        <p class="results-count" id="vet-results-count" role="status">Showing 3 veterinarians</p>
+        <div class="card-grid" id="vet-list">
+        <article class="card vet-card" data-vet-id="vet-001">
+          <img class="card-image card-image-vet" src="../assets/images/general/placeholder-vet.svg" alt="Profile photo of Dr. Anika Rahman" width="400" height="300" loading="lazy">
+          <div class="card-body">
+            <h3 class="card-title">Dr. Anika Rahman</h3>
+            <p class="card-meta">Small Animal Medicine</p>
+            <p class="card-text">Green Paw Clinic &bull; Sample Road, Dhaka</p>
+            <a class="btn btn-secondary" href="veterinarian-details.html?id=vet-001">View Profile</a>
+          </div>
+        </article>
+        <article class="card vet-card" data-vet-id="vet-002">
+          <img class="card-image card-image-vet" src="../assets/images/general/placeholder-vet.svg" alt="Profile photo of Dr. Imran Hasan" width="400" height="300" loading="lazy">
+          <div class="card-body">
+            <h3 class="card-title">Dr. Imran Hasan</h3>
+            <p class="card-meta">Veterinary Surgery</p>
+            <p class="card-text">City Pet Care &bull; Sample Avenue, Dhaka</p>
+            <a class="btn btn-secondary" href="veterinarian-details.html?id=vet-002">View Profile</a>
+          </div>
+        </article>
+        <article class="card vet-card" data-vet-id="vet-003">
+          <img class="card-image card-image-vet" src="../assets/images/general/placeholder-vet.svg" alt="Profile photo of Dr. Nusrat Jahan" width="400" height="300" loading="lazy">
+          <div class="card-body">
+            <h3 class="card-title">Dr. Nusrat Jahan</h3>
+            <p class="card-meta">Dermatology</p>
+            <p class="card-text">Happy Whiskers Vet &bull; Sample Lane, Dhaka</p>
+            <a class="btn btn-secondary" href="veterinarian-details.html?id=vet-003">View Profile</a>
+          </div>
+        </article>
+        </div>
+        <div class="empty-state" id="vet-empty-state" hidden>
+          <p>No veterinarians match your search.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Public footer (shared pattern) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../index.html" aria-label="PetLinkUp home">
+          <img class="brand-icon" src="../assets/images/logo/paw-icon.svg" alt="" width="36" height="36">
+        </a>
+        <p class="footer-text">PetLinkUp connects adopters, shelters and veterinarians in one organized place.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer quick links">
+        <h2 class="footer-heading">Quick Links</h2>
+        <ul class="footer-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="pets.html">Adopt a Pet</a></li>
+          <li><a href="veterinarians.html">Veterinarians</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li>Email: [project email placeholder]</li>
+          <li>Phone: [project phone placeholder]</li>
+          <li>Address: [project address placeholder]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; PetLinkUp &bull; Web Programming Project &bull; Team Coffee Crew</p>
+    </div>
+  </footer>
+</body>
+</html>
