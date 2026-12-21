@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your First Pet: Where to Begin? | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/public.css">
+  <script src="../js/shared/helpers.js" defer></script>
+  <script src="../js/shared/validation.js" defer></script>
+  <script src="../js/shared/navigation.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body class="public-body" data-page="article">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Public header / navigation (shared pattern) ===== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="pets.html">Adopt a Pet</a></li>
+          <li><a class="nav-link" href="veterinarians.html">Veterinarians</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="btn btn-primary nav-cta" href="login.html">Login / Sign Up</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="section">
+      <div class="container prose article-body">
+        <p class="breadcrumb"><a href="../index.html">&larr; Back to Home</a></p>
+        <h1 class="page-title">Your First Pet: Where to Begin?</h1>
+        <p class="article-lead">Bringing home a pet is exciting. A little preparation helps both of you settle in happily.</p>
+        <img class="article-image" src="../assets/images/articles/first-pet-kittens.jpg" alt="A new pet exploring its new home" width="800" height="450">
+
+        <h2>1. Prepare your home</h2>
+        <p>Choose a quiet corner for your pet's bed. Remove anything small, fragile or unsafe within reach, and keep cleaning products and electrical cables out of the way.</p>
+
+        <h2>2. Gather the essential supplies</h2>
+        <ul>
+          <li>Food and water bowls</li>
+          <li>Food suitable for your pet's age and species</li>
+          <li>A comfortable bed or crate</li>
+          <li>A collar or harness with an identification tag, and a leash if needed</li>
+          <li>Toys and grooming basics</li>
+        </ul>
+
+        <h2>3. The settling-in period</h2>
+        <p>The first days can feel strange for your pet. Keep a calm routine, let them explore at their own pace and give them quiet time to rest.</p>
+
+        <h2>4. Be patient</h2>
+        <p>Every pet adjusts differently. Gentle, consistent routines build trust over time.</p>
+
+        <h2>5. Responsible ownership</h2>
+        <p>A pet is a long-term commitment. Plan for daily care, time and expenses, and arrange regular visits with a veterinarian.</p>
+
+        <p class="article-note">This article is general information only and is not medical advice. Please ask a veterinarian about any health concern.</p>
+        <a class="btn btn-secondary" href="article-pet-care.html">Next: Everyday Pet Care Essentials</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===== Public footer (shared pattern) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../index.html" aria-label="PetLinkUp home">
+          <img class="brand-icon" src="../assets/images/logo/paw-icon.svg" alt="" width="36" height="36">
+        </a>
+        <p class="footer-text">PetLinkUp connects adopters, shelters and veterinarians in one organized place.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer quick links">
+        <h2 class="footer-heading">Quick Links</h2>
+        <ul class="footer-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="pets.html">Adopt a Pet</a></li>
+          <li><a href="veterinarians.html">Veterinarians</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li>Email: [project email placeholder]</li>
+          <li>Phone: [project phone placeholder]</li>
+          <li>Address: [project address placeholder]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; PetLinkUp &bull; Web Programming Project &bull; Team Coffee Crew</p>
+    </div>
+  </footer>
+</body>
+</html>
