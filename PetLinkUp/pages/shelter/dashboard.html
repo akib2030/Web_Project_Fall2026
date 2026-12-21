@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelter Dashboard | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages/shelter.css">
+  <script src="../../js/shared/helpers.js" defer></script>
+  <script src="../../js/shared/validation.js" defer></script>
+  <script src="../../js/shared/navigation.js" defer></script>
+  <script src="../../js/data/mock-data.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/pages/shelter.js" defer></script>
+</head>
+<body class="dashboard-body" data-role="shelter" data-page="shelter-dashboard">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Dashboard shell (shared pattern): sidebar + topbar + content ===== -->
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand sidebar-brand" href="../../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Shelter Staff menu">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a class="sidebar-link" href="manage-pets.html">Manage Pets</a></li>
+          <li><a class="sidebar-link" href="applications.html">Adoption Applications</a></li>
+          <li><a class="sidebar-link sidebar-logout" href="../login.html" data-action="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Open dashboard menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <p class="topbar-title">Shelter Staff area</p>
+        <div class="account-area">
+          <span class="account-name" data-current-user-name>Demo User</span>
+          <span class="badge badge-role" data-current-user-role>Shelter Staff</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content" id="main-content">
+        <div class="page-header">
+          <h1 class="page-title">Shelter Dashboard</h1>
+          <p class="page-intro">An overview of your listings and adoption applications.</p>
+        </div>
+        <!-- Account approval notice: JavaScript shows it when accountStatus is Pending or Rejected -->
+        <div class="alert alert-warning" role="status" data-account-status-banner hidden>
+          <p>Your account is not approved yet. Management features are disabled until an administrator approves it.</p>
+        </div>
+        <section class="dashboard-section" aria-labelledby="summary-title">
+          <h2 class="section-title" id="summary-title">Summary</h2>
+          <div class="stat-grid">
+          <article class="card stat-card">
+            <h3 class="stat-label">Active listings</h3>
+            <p class="stat-value" id="stat-active-listings">4</p>
+          </article>
+          <article class="card stat-card">
+            <h3 class="stat-label">Pending applications</h3>
+            <p class="stat-value" id="stat-pending-applications">2</p>
+          </article>
+          <article class="card stat-card">
+            <h3 class="stat-label">Approved applications</h3>
+            <p class="stat-value" id="stat-approved-applications">1</p>
+          </article>
+          </div>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="recent-title">
+          <h2 class="section-title" id="recent-title">Recent Activity</h2>
+          <ul class="activity-list" id="recent-activity">
+            <li class="activity-item">New application received for Buddy <span class="badge badge-pending">Pending</span></li>
+            <li class="activity-item">Application for Luna <span class="badge badge-approved">Approved</span></li>
+          </ul>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="shortcuts-title">
+          <h2 class="section-title" id="shortcuts-title">Shortcuts</h2>
+          <div class="shortcut-grid">
+            <a class="btn btn-primary" href="manage-pets.html">Manage Pets</a>
+            <a class="btn btn-secondary" href="applications.html">Adoption Applications</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

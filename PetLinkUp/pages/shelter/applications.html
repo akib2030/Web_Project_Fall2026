@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adoption Applications | PetLinkUp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/pages/shelter.css">
+  <script src="../../js/shared/helpers.js" defer></script>
+  <script src="../../js/shared/validation.js" defer></script>
+  <script src="../../js/shared/navigation.js" defer></script>
+  <script src="../../js/data/mock-data.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/pages/shelter.js" defer></script>
+</head>
+<body class="dashboard-body" data-role="shelter" data-page="shelter-applications">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== Dashboard shell (shared pattern): sidebar + topbar + content ===== -->
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <a class="brand sidebar-brand" href="../../index.html" aria-label="PetLinkUp home">
+        <img class="brand-icon" src="../../assets/images/logo/paw-icon.svg" alt="" width="40" height="40">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Shelter Staff menu">
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href="dashboard.html">Dashboard</a></li>
+          <li><a class="sidebar-link" href="manage-pets.html">Manage Pets</a></li>
+          <li><a class="sidebar-link" href="applications.html" aria-current="page">Adoption Applications</a></li>
+          <li><a class="sidebar-link sidebar-logout" href="../login.html" data-action="logout">Logout</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar-nav" aria-label="Open dashboard menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <p class="topbar-title">Shelter Staff area</p>
+        <div class="account-area">
+          <span class="account-name" data-current-user-name>Demo User</span>
+          <span class="badge badge-role" data-current-user-role>Shelter Staff</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content" id="main-content">
+        <div class="page-header">
+          <h1 class="page-title">Adoption Applications</h1>
+          <p class="page-intro">Review applications and make an approve or reject decision.</p>
+        </div>
+        <!-- Account approval notice: JavaScript shows it when accountStatus is Pending or Rejected -->
+        <div class="alert alert-warning" role="status" data-account-status-banner hidden>
+          <p>Your account is not approved yet. Management features are disabled until an administrator approves it.</p>
+        </div>
+        <section class="dashboard-section">
+          <h2 class="section-title">Applications for your pets</h2>
+        <div class="table-wrapper">
+          <table class="table" id="shelter-applications-table">
+            <caption class="sr-only">Adoption applications for your pets</caption>
+            <thead><tr><th scope="col">Pet</th><th scope="col">Adopter</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+            <tr><td>Buddy</td><td>Sample Adopter One</td><td>2026-12-01</td><td><span class="badge badge-pending">Pending</span></td><td><button class="btn btn-secondary btn-small" type="button" data-action="view-application">View</button></td></tr>
+            <tr><td>Luna</td><td>Sample Adopter Two</td><td>2026-11-20</td><td><span class="badge badge-approved">Approved</span></td><td><button class="btn btn-secondary btn-small" type="button" data-action="view-application">View</button></td></tr>
+            <tr><td>Max</td><td>Sample Adopter Three</td><td>2026-11-05</td><td><span class="badge badge-rejected">Rejected</span></td><td><button class="btn btn-secondary btn-small" type="button" data-action="view-application">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="shelter-applications-empty" hidden>
+          <p>There are no applications for your pets yet.</p>
+        </div>
+        </section>
+
+        <!-- Application detail panel: JavaScript fills it when View is pressed -->
+        <section class="form-panel" id="application-detail" aria-labelledby="application-detail-title">
+          <h2 class="subsection-title" id="application-detail-title">Application details</h2>
+          <dl class="detail-list">
+            <div class="detail-row"><dt>Pet</dt><dd id="detail-pet">Buddy</dd></div>
+            <div class="detail-row"><dt>Adopter</dt><dd id="detail-adopter">Sample Adopter One</dd></div>
+            <div class="detail-row"><dt>Message</dt><dd id="detail-message">Sample application message.</dd></div>
+            <div class="detail-row"><dt>Status</dt><dd id="detail-status"><span class="badge badge-pending">Pending</span></dd></div>
+          </dl>
+          <form id="review-form" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="review-note">Review note (optional)</label>
+      <textarea class="form-control" id="review-note" name="review-note" rows="3" aria-describedby="review-note-error"></textarea>
+      <p class="field-error" id="review-note-error" hidden></p>
+    </div>
+            <div class="alert" id="review-message" role="status" hidden></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="button" data-action="approve-application">Approve</button>
+              <button class="btn btn-danger" type="button" data-action="reject-application">Reject</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
