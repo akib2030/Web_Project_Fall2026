@@ -1,0 +1,5 @@
+/* PetLinkUp — Shelter Dashboard Styles */
+#pet-form-section,
+#application-detail {
+  margin-top: var(--space-6);
+}
